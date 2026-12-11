@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercício - Chamado 50198 (Clube de Vantagens)</title>
+<style>
+    /* ===== Base da página ===== */
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: #f3f4f6; color: #1f2937; }
+    header { background: #f07f00; color: #fff; padding: 0.75rem 1rem; font-weight: 700; }
+    .layout { display: flex; min-height: calc(100dvh - 2.75rem); }
+    nav { width: 13rem; flex-shrink: 0; background: #fff; border-right: 1px solid #e5e7eb; padding: 1rem; font-size: 0.9rem; color: #6b7280; }
+    nav p { margin: 0 0 0.9rem; }
+    main { flex: 1; min-width: 0; padding: 1rem; container: pagina / inline-size; }
+
+    .chamado { background: #fff; border: 1px solid #e5e7eb; border-left: 0.3rem solid #16a34a; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.9rem; }
+    .chamado h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+    .chamado p { margin: 0.25rem 0; }
+
+    .bloco { background: #e5e7eb; }
+    .banner {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #fff;
+        background: linear-gradient(135deg, #1d4ed8, #84cc16);
+        min-height: 20rem;
+    }
+
+    .noticias { padding: 0.75rem; overflow-y: auto; min-height: 20rem; }
+    .noticias h3 { margin: 0 0 0.5rem; color: #1e3a8a; font-size: 1rem; }
+    .noticias div { padding: 0.6rem 0; border-top: 1px solid #d1d5db; font-size: 0.85rem; }
+
+    /* ===== Home ===== */
+    .home { display: grid; gap: 1rem; align-items: start; }
+
+    @container pagina (min-width: 40rem) {
+        .home {
+            grid-template-columns: 1.1fr 1fr;
+            align-items: stretch;
+        }
+        .home .patrocinio-col { grid-column: span 2; }
+    }
+
+    @container pagina (min-width: 60rem) {
+        .home {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            height: clamp(26rem, calc(100dvh - 12rem), 60rem);
+        }
+        .home .patrocinio-col { grid-column: auto; }
+    }
+
+    /* ===== Grade de patrocínio ===== */
+    .home-patrocinio {
+        container: patrocinio / inline-size;
+    }
+
+    .home-patrocinio-grade {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 0.15rem;
+        row-gap: 0.3rem;
+    }
+
+    .home-patrocinio-grade img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    @container pagina (min-width: 60rem) {
+        .home-patrocinio {
+            height: 100%;
+        }
+
+        .home-patrocinio-grade {
+            height: 100%;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-rows: repeat(3, minmax(0, 1fr));
+            column-gap: 0.15rem;
+            row-gap: 0.3rem;
+        }
+
+        .home-patrocinio-grade > * {
+            width: 100%;
+            height: 100%;
+            min-width: 0;
+            min-height: 0;
+        }
+
+        .home-patrocinio-grade a {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .home-patrocinio-grade img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: fill;
+        }
+
+        /* Último quadrado igual aos demais */
+        .home-patrocinio-grade > [data-largo] {
+            grid-column: auto;
+            grid-row: auto;
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    @container patrocinio (min-width: 40rem) {
+        .home-patrocinio-grade {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+</style>
+</head>
+<body>
+
+<header>UNISUAM · Ambiente do Aluno (simulação)</header>
+
+<div class="layout">
+    <nav>
+        <p>Disciplinas</p>
+        <p>Meus Dados</p>
+        <p>Financeiro</p>
+        <p>Protocolo Online</p>
+        <p>Calendário</p>
+        <p>Biblioteca</p>
+        <p>Contatos</p>
+    </nav>
+
+    <main>
+        <div class="chamado">
+            <h2>Chamado 50198 - Clube de Vantagens</h2>
+            <p>"A imagem do Clube de Vantagens tem que estar no espaço sobrando ali, do lado das outras."</p>
+            <p><strong>Esperado:</strong> o Clube de Vantagens do mesmo tamanho das outras imagens, na vaga livre da última linha;
+                nenhuma imagem cortada e o mesmo espaço entre linhas e entre colunas.</p>
+            <p><strong>Dica:</strong> use uma janela larga (tela cheia). A grade de 3 colunas só aparece a partir de 60rem.</p>
+        </div>
+
+        <div class="home">
+            <div class="bloco banner">Banner (carrossel)</div>
+
+            <section class="bloco noticias">
+                <h3>Fique por Dentro</h3>
+                <div>01 DEZ - Festival Coruja Cultural</div>
+                <div>19 NOV - Semana de Conscientização</div>
+                <div>08 OUT - Diretrizes sobre manifestações</div>
+                <div>21 SET - Renovação de Bolsas 2027.1</div>
+                <div>14 SET - Renovação das Bolsas</div>
+            </section>
+
+            <div class="patrocinio-col">
+                <div id="div-patrocinio" class="home-patrocinio"></div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script>
+    // Em produção estes itens vêm da API (apicms).
+    const ITENS = [
+        {titulo: 'MANUAL DO ALUNO 2026.1', cor: '#f07f00'},
+        {titulo: 'CPA - COMISSÃO PRÓPRIA', cor: '#0891b2'},
+        {titulo: 'COORDENAÇÃO DE ESTÁGIOS', cor: '#ea580c'},
+        {titulo: 'INICIAÇÃO CIENTÍFICA', cor: '#06b6d4'},
+        {titulo: 'POLÍTICA DE PRIVACIDADE', cor: '#d97706'},
+        {titulo: 'PUBLICAÇÕES CIENTÍFICAS', cor: '#16a34a'},
+        {titulo: 'DÚVIDAS DO CLASSROOM', cor: '#0e7490'},
+        {titulo: 'ATIVIDADES COMPLEMENTARES', cor: '#155e75'},
+        {titulo: 'CLUBE DE VANTAGENS', cor: '#e8532f', largura: 640, altura: 300},
+    ].map((item) => ({
+        ...item,
+        texto: imagem(item),
+        introducao: '#'
+    }));
+
+    // Gera uma imagem SVG com o texto.
+    function imagem({titulo, cor, largura = 300, altura = 200}) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${largura}" height="${altura}" viewBox="0 0 ${largura} ${altura}">`
+            + `<rect width="100%" height="100%" fill="${cor}"/>`
+            + `<rect x="4" y="4" width="${largura - 8}" height="${altura - 8}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="10 6"/>`
+            + `<text x="50%" y="45%" fill="#fff" font-family="Arial" font-weight="700" font-size="${largura / 19}" text-anchor="middle">${titulo}</text>`
+            + `<rect x="${largura / 2 - 50}" y="${altura * 0.65}" width="100" height="28" fill="none" stroke="#fff" stroke-width="2"/>`
+            + `<text x="50%" y="${altura * 0.65 + 19}" fill="#fff" font-family="Arial" font-size="14" text-anchor="middle">ACESSE</text>`
+            + `</svg>`;
+
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    // Desenha a grade de patrocínio.
+    function desenharPatrocinio(div, itens) {
+        div.innerHTML = '<div class="home-patrocinio-grade">'
+            + itens.map((p, i) => {
+                const img = '<img src="' + p.texto + '" alt="' + p.titulo + '">';
+                const largo = itens.length % 2 === 1 && i === itens.length - 1;
+
+                return '<div' + (largo ? ' data-largo' : '') + '><a href="' + p.introducao + '">' + img + '</a></div>';
+            }).join('')
+            + '</div>';
+    }
+
+    desenharPatrocinio(document.getElementById('div-patrocinio'), ITENS);
+</script>
+
+</body>
+</html>
